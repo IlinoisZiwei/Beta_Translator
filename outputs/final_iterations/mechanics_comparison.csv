@@ -1,0 +1,5 @@
+experiment,arm,frames,iterations,converged,stop_reason,friction_failure_frames,contact_failure_frames,max_contact_gap_cm,support_failure_frames,torque_capacity_failure_frames,original_capacity_failure_frames,peak_joint_moment_utilization,peak_original_capacity_utilization,dynamic_balance_failure_frames,frames_failing_any_check,final_optimality,run
+B,baseline,36,35,False,Maximum constrained iterations reached.,0,35,0.7608250048461404,35,36,36,2.9798986608414317,2.9798986608414317,0,36,54.82974085429182,target_175cm_0296_0331_bd6c04f6701d
+B,variant,36,35,False,Maximum constrained iterations reached.,0,35,0.4755560703152053,35,36,36,2.9286506664146357,2.9286506664146357,0,36,91.97842949637413,target_175cm_0296_0331_e0ef89a45cca
+C,baseline,24,35,False,Maximum constrained iterations reached.,0,24,3.220958112504488,24,24,24,3.795864132320824,3.795864132320824,0,24,98.184448360847,target_175cm_0113_0136_387ca953284d
+C,variant,24,35,False,Maximum constrained iterations reached.,0,24,1.8266572902673042,24,24,24,1.7913569531307876,2.6870354296961816,0,24,23.75893049888195,target_175cm_0113_0136_9ce6c9b46543

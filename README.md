@@ -4,6 +4,8 @@ Beta Translator turns climbing-video observations into wall/hold maps, reviewed 
 
 **Current outcome:** all three trials have saved full-sequence displays for a 175 cm height / 176 cm arm-span demonstration profile. The full source solves did not converge and retain constraint failures. These are complete diagnostic trajectories, not validated climbing recommendations.
 
+The [final comparative experiments](outputs/final_iterations/README.md) test contact timing, the contact-position penalty, and joint-moment capacity. The experiment folder contains paired results, individual transfers, per-frame diagnostics, and reproduction commands.
+
 ## Start with the three reports
 
 | Report | Source sequence | Scene and main review question |

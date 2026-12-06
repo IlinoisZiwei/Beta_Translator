@@ -1,0 +1,3 @@
+     arm  matched  missed  extra  release_mae_frames  arrival_mae_frames
+baseline      126      18     17            1.547619            2.626984
+ variant      126      18     17            1.674603            2.595238
