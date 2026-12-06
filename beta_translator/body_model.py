@@ -7,6 +7,7 @@ The complete specification is always reported. Missing physiological models or
 parameters remain unknown; selecting a profile cannot manufacture a pass.
 """
 from dataclasses import dataclass
+from math import isfinite
 from pathlib import Path
 import json
 from .body_constraints import coverage_table
@@ -21,8 +22,11 @@ class BodyModel:
     user_profile: dict | str | Path | None = None
     advanced_constraints: bool = True
     hard_foot_friction: bool = True
+    contact_residual_scale: float = 45.0
 
     def __post_init__(self):
+        if not isfinite(self.contact_residual_scale) or self.contact_residual_scale <= 0:
+            raise ValueError('Contact residual scale must be positive and finite')
         if type(self.hard_foot_friction) is not bool:raise ValueError('hard_foot_friction must be a boolean')
         from .body_user import load_user,body_lengths
         p=load_user(self.user_profile,self.height_cm,self.ratios)
