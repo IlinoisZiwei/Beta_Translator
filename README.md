@@ -50,6 +50,8 @@ Reading may skip sections; execution still proceeds from the first code cell dow
 
 The saved full runs tested one active `steady` candidate with 15 iterations. The saved short comparisons used `anatomical_control` and `steady`, with 35 iterations each: Trial1 frames 113–136, Trial2 550–595, Trial3 296–331. These do not establish a ranking among full-sequence alternatives. Candidate failure totals from different models, intervals or bodies are not directly comparable.
 
+Trial1 Section 8 also opens the [saved 450-iteration experiment](outputs/trial1/shared_body/target_175cm_0113_0136_06bb5e602506/summary.json) on frames 113–136. Run All displays both saved tables with their actual solver iterations, stopping status and final optimality. The 450-iteration run has its own source and input hashes. Appendix A.1 links the frozen 165 cm H44 → H28 example in [its historical folder](outputs/trial1/history/H44_H28_165cm).
+
 If a new full run has no matching Anny output, the report says so. It never substitutes the saved short clip or an avatar of another run. Changing the display mesh alone is not a new user's motion adaptation.
 
 ## Current full-sequence diagnostics
@@ -73,6 +75,8 @@ bash setup.sh
 Select **Python (Beta Translator)** / `.venv/bin/python` in VS Code. Open one of the three Analysis notebooks and choose **Restart Kernel → Run All**. Default execution reads saved results and refreshes notebook displays; it does not fit motion, generate avatars, render missing motion videos or export review files.
 
 `bash Start.command` opens JupyterLab. With Python 3.12 and FFmpeg already installed, `bash setup.sh --skip-system` skips Homebrew. The repository uses one `.venv`; any old `.venv-contact` directory is unused. Keep Git LFS assets available; setup checks the saved asset manifest.
+
+If you already have the project environment, run `.venv/bin/python scripts/prepare_assets.py --reports-only` after downloading a new checkout or ZIP. It restores missing videos and Git LFS pointer files, then checks the report media against their recorded sizes and SHA-256 hashes. Section 9 in each report plays two videos: the full skeleton/mesh comparison and the source overlay.
 
 The original `Beta_Translator.ipynb` has a manual annotation step before downstream IK, so its execution is different from the three report notebooks. Follow its review controls before continuing. `Automatic_Contacts.ipynb` performs inference/export operations and also has a different purpose.
 

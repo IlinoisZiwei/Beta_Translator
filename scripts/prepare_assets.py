@@ -1,4 +1,5 @@
 """Restore missing/LFS-pointer demo assets for both git clones and GitHub ZIPs."""
+import argparse
 import hashlib
 import json
 import os
@@ -18,13 +19,13 @@ def sha256(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def restore_asset(root, asset, url):
+def restore_asset(root, asset, url, *, verify_existing=False):
     path = root / asset['path']
     if path.is_file():
         with path.open('rb') as stream:
             pointer = stream.read(len(POINTER)) == POINTER
         if not pointer:
-            if Path(asset['path']).parts[0] == 'outputs':
+            if not verify_existing and Path(asset['path']).parts[0] == 'outputs':
                 return  # User-generated results are never overwritten by setup.
             if path.stat().st_size == asset['bytes'] and sha256(path) == asset['sha256']:
                 return
@@ -65,15 +66,26 @@ def prepare_pose_models():
     print('Frozen pose models verified; no training or video processing was run.')
 
 
-def main():
-    manifest = json.loads((ROOT / 'setup-assets.json').read_text())
+def prepare_assets(root, *, reports_only=False):
+    manifest = json.loads((root / 'setup-assets.json').read_text())
+    for asset in manifest['report_media']:
+        revision = asset.get('revision', manifest['revision'])
+        source = quote(asset.get('source_path', asset['path']))
+        url = f'https://media.githubusercontent.com/media/{manifest["repository"]}/{revision}/{source}'
+        restore_asset(root, asset, url, verify_existing=True)
+    if reports_only:
+        return
     for asset in manifest['assets']:
         host = 'raw.githubusercontent.com' if asset.get('storage') == 'git' else 'media.githubusercontent.com/media'
         url = f'https://{host}/{manifest["repository"]}/{manifest["revision"]}/{quote(asset["path"])}'
-        restore_asset(ROOT, asset, url)
+        restore_asset(root, asset, url)
     prepare_pose_models()
-    print('Demo inputs and videos are ready. Existing results have been preserved.')
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--reports-only', action='store_true',
+                        help='Restore and verify saved report media without downloading inference models.')
+    args = parser.parse_args()
+    prepare_assets(ROOT, reports_only=args.reports_only)
+    print('Report media verified.' if args.reports_only else 'Demo inputs and report media verified.')

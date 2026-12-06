@@ -1,26 +1,26 @@
 {
   "trial1": {
     "single": {
-      "scope": "165 cm; historical manual example",
+      "scope": "165 cm; reviewed H44 to H28 single-move example archived from ff85726",
       "tables": [
-        "outputs/state/ik_endpoints_165cm.json"
+        "outputs/trial1/history/H44_H28_165cm/state/ik_endpoints_165cm.json"
       ],
       "images": [
-        "outputs/images/ik_endpoints_165cm.png"
+        "outputs/trial1/history/H44_H28_165cm/images/ik_endpoints_165cm.png"
       ],
       "videos": [
-        "outputs/videos/motion_ik_h264.mp4"
+        "outputs/trial1/history/H44_H28_165cm/videos/motion_ik_h264.mp4"
       ],
       "links": [
-        "outputs/state/endpoint_annotations.json",
-        "outputs/state/motion_ik_summary.json"
+        "outputs/trial1/history/H44_H28_165cm/state/endpoint_annotations.json",
+        "outputs/trial1/history/H44_H28_165cm/state/motion_ik_summary.json"
       ],
       "sha256": {
-        "outputs/state/ik_endpoints_165cm.json": "2622c140069a4499f653623e58b191ca28d96aabce9390edd660e7c54b093d2e",
-        "outputs/images/ik_endpoints_165cm.png": "b850ef228afffd76039ffdc02a5845219fb64862aa0a2def5bff36e0f6c6d20f",
-        "outputs/videos/motion_ik_h264.mp4": "67fbfbab4180fe7bc9ab7068c1cb7b1deb851d9c12e47446c5efa5f3adbbe215",
-        "outputs/state/endpoint_annotations.json": "1301c451b3b015c5eab5a76f75c0f8a6c26b68098ac0233b319e0f103a9e1f94",
-        "outputs/state/motion_ik_summary.json": "74b59ae0447d1f0e3cd71274deff20366d9bb2091e876a205f6a17aad4171617"
+        "outputs/trial1/history/H44_H28_165cm/state/ik_endpoints_165cm.json": "2622c140069a4499f653623e58b191ca28d96aabce9390edd660e7c54b093d2e",
+        "outputs/trial1/history/H44_H28_165cm/images/ik_endpoints_165cm.png": "b850ef228afffd76039ffdc02a5845219fb64862aa0a2def5bff36e0f6c6d20f",
+        "outputs/trial1/history/H44_H28_165cm/videos/motion_ik_h264.mp4": "67fbfbab4180fe7bc9ab7068c1cb7b1deb851d9c12e47446c5efa5f3adbbe215",
+        "outputs/trial1/history/H44_H28_165cm/state/endpoint_annotations.json": "1301c451b3b015c5eab5a76f75c0f8a6c26b68098ac0233b319e0f103a9e1f94",
+        "outputs/trial1/history/H44_H28_165cm/state/motion_ik_summary.json": "74b59ae0447d1f0e3cd71274deff20366d9bb2091e876a205f6a17aad4171617"
       }
     },
     "support": {

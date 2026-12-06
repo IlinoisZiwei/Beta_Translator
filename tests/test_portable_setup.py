@@ -10,11 +10,46 @@ from unittest.mock import patch
 from beta_translator.portable_paths import artifact_paths, project_path, set_artifacts
 from beta_translator.project_io import file_sha256
 from beta_translator.trial_pipeline import checkpoint, prepare_video, valid_cache
-from scripts.prepare_assets import POINTER, restore_asset
+from scripts.prepare_assets import POINTER, prepare_assets, restore_asset
 from beta_translator.target_demo import build_target_demo
 
 
 class PortableSetupTests(unittest.TestCase):
+    def test_report_media_includes_both_full_anny_videos_for_each_trial(self):
+        root = Path(__file__).resolve().parents[1]
+        manifest = json.loads((root / 'setup-assets.json').read_text())
+        assets = {item['path']: item for item in manifest['report_media']}
+        trials = json.loads((root / 'configs/avatar_results.json').read_text())
+        for entry in trials.values():
+            folder = Path(entry['full'])
+            hashes = json.loads((root / folder / 'summary.json').read_text())['output_sha256']
+            for name in ('avatar_comparison_3d.mp4', 'avatar_source_overlay.mp4'):
+                self.assertEqual(assets[(folder / name).as_posix()]['sha256'], hashes[name])
+
+    def test_reports_only_restores_archived_media_and_detects_local_changes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / 'outputs/history/clip.mp4'
+            path.parent.mkdir(parents=True)
+            path.write_bytes(POINTER + b'\n')
+            content = b'archived clip'
+            asset = dict(path='outputs/history/clip.mp4', source_path='outputs/clip.mp4',
+                         revision='old', bytes=len(content), sha256=hashlib.sha256(content).hexdigest())
+            (root / 'setup-assets.json').write_text(json.dumps(dict(
+                repository='owner/repo', revision='current', report_media=[asset])))
+            with patch('scripts.prepare_assets.urlopen', return_value=io.BytesIO(content)) as download:
+                prepare_assets(root, reports_only=True)
+                self.assertEqual(download.call_args.args[0],
+                                 'https://media.githubusercontent.com/media/owner/repo/old/outputs/clip.mp4')
+            self.assertEqual(path.read_bytes(), content)
+            with patch('scripts.prepare_assets.urlopen') as download:
+                prepare_assets(root, reports_only=True)
+                path.write_bytes(b'changed bytes')
+                with self.assertRaises(ValueError):
+                    prepare_assets(root, reports_only=True)
+                self.assertEqual(path.read_bytes(), b'changed bytes')
+                download.assert_not_called()
+
     def test_cached_target_demo_returns_paths_in_the_current_checkout(self):
         with tempfile.TemporaryDirectory() as folder:
             project = Path(folder).resolve()

@@ -19,6 +19,28 @@ class ReportSelectionTests(unittest.TestCase):
                        for trial in ('trial1', 'trial2', 'trial3')}
         cls.profile = report.read_json(ROOT / 'configs/users/trial_user_175.json')
 
+    def test_trial1_defaults_display_both_saved_budgets_without_a_fit(self):
+        book = report.read_json(ROOT / 'Trial1_Analysis.ipynb')
+        code = {cell['id']: ''.join(cell['source']) for cell in book['cells'] if cell['cell_type'] == 'code'}
+        with patch.object(report, 'show_comparison') as show, \
+             patch('beta_translator.body_notebook.project_root', return_value=ROOT), \
+             patch('beta_translator.body_model.BodyModel.fit', side_effect=AssertionError('Unexpected fit')), \
+             patch('IPython.display.display'):
+            namespace = {}
+            exec(code['trial1-report-002'], namespace)
+            for flag in ('RUN_COMPARISON', 'RUN_FULL_SEQUENCE', 'RUN_AVATAR', 'RENDER_COMPARISON'):
+                self.assertIs(namespace[flag], False)
+            exec(code['trial1-report-018'], namespace)
+            exec(code['trial1-saved-convergence'], namespace)
+        budgets = [call.args[1]['provenance']['config']['iterations'] for call in show.call_args_list]
+        self.assertEqual(budgets, [35, 450])
+
+    def test_trial1_single_move_appendix_matches_original_bundle(self):
+        stage = report.read_json(ROOT / 'notebooks/workflow_catalog.json')['trial1']['single']
+        report.check_files(ROOT, stage['sha256'])
+        summary_path = next(ROOT / name for name in stage['links'] if name.endswith('motion_ik_summary.json'))
+        report.check_files(summary_path.parents[1], report.read_json(summary_path)['output_sha256'])
+
     def test_all_full_runs_match_their_exact_avatar_without_generation(self):
         with patch('beta_translator.body_model.BodyModel.fit', side_effect=AssertionError('Unexpected fit')), \
              patch('beta_translator.avatar_pipeline.run_avatar', side_effect=AssertionError('Unexpected avatar generation')), \

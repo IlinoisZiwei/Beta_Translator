@@ -82,10 +82,11 @@ def saved_full(project, config, profile=None, source_run=None):
     return validate_motion(result, config, profile, full=True)
 
 
-def saved_comparison(project, config, profile=None):
+def saved_comparison(project, config, profile=None, *, source_run=None):
     project = Path(project)
-    index = read_json(project / "configs/personalized_results.json")
-    result = verified_run(project / index[config["trial"]])
+    if source_run is None:
+        source_run = read_json(project / "configs/personalized_results.json")[config["trial"]]
+    result = verified_run(project / source_run)
     validate_motion(result, config, profile)
     if [result["first_frame"], result["last_frame"]] != config["verification_frames"]:
         raise ValueError("Saved comparison does not match the declared short-clip interval.")
@@ -195,7 +196,11 @@ def show_comparison(project, result, *, show_video=False, render=False, details_
     display(pd.DataFrame([result_identity(result, "Short-clip comparison only")]))
     rows = [*result["ranking"], *result.get("controls", [])]
     table = pd.DataFrame(rows)
-    columns = ["candidate", "eligible_for_selection", "converged", "total_failed_frames", "max_contact_gap_cm", "selection_status"]
+    folder = Path(result["output_dir"])
+    solvers = [read_json(folder / name / "summary.json")["solver"] for name in table["candidate"]]
+    table["iterations_used"] = [solver.get("nit") for solver in solvers]
+    table["final_optimality"] = [solver.get("optimality") for solver in solvers]
+    columns = ["candidate", "eligible_for_selection", "iterations_used", "final_optimality", "converged", "total_failed_frames", "max_contact_gap_cm", "selection_status"]
     display(table[[column for column in columns if column in table]])
     display(Markdown("The anatomical control shares this clip and user profile, but uses earlier objectives and cannot win selection. This comparison does not rank full-sequence alternatives. Failures remain visible for all candidates."))
     presentation = saved_presentation(result, render=render)
