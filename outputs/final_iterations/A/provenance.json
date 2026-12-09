@@ -1,0 +1,51 @@
+{
+  "max_extension_sec": 0.12,
+  "min_hold_to_free_odds": 0.3333333333333333,
+  "temporal_window": 3,
+  "device": "cpu",
+  "numpy": "2.5.4",
+  "torch": "2.14.1",
+  "clips": {
+    "p10_green": {
+      "feature_file_sha256": "862d424e02d4409d440097dec3ca44a091adae2602386ea95e5bcbed27f1ed54",
+      "source_label_sha256": "97064de49cacaac191035332a31a37631075099840d7f6cfbfb3bee14c46d038",
+      "fps": 25.0
+    },
+    "p10_orange": {
+      "feature_file_sha256": "3aa367d5dedb85a48641037a365ab2cc56b9a1b40c9cdd2d1efc37a2ff991001",
+      "source_label_sha256": "ebc58279ab66ef663c8e1e52fcc88c0a0deeb8ed33b3f1863157acbf14bd73c3",
+      "fps": 25.0
+    },
+    "p9_green": {
+      "feature_file_sha256": "0bbdd0f76e26c6f5ab4e6733475057b8732de9fd0ada3332047717e2e183f02c",
+      "source_label_sha256": "468c8072ba1e20d3ae904dee37db5772711f26727298bc183ff3f0fea7c72218",
+      "fps": 25.0
+    },
+    "p9_orange": {
+      "feature_file_sha256": "641624b72428c557719da58eca37c2c69c522565b67f9b2269b71b8ca7f1b481",
+      "source_label_sha256": "b81c9de995a54bf2395e6666d382f9ed7380d5f234c25f5f1e6bd868974ef688",
+      "fps": 25.0
+    }
+  },
+  "inputs": {
+    "models/contact_v1/deployment.json": "5c15dee5f2cf3da1fd88ced97772f62d7c6ced24607094a78e721e72fef43dcd",
+    "models/contact_v1/dataset_manifest.json": "bdad4d6e5a5e195987864c076958dbc4a09531899ef2e145d039592e1139fb65",
+    "outputs/automatic/predictions/contact_probabilities.npz": "7c1c0897821e83dedede80e8648979d00600f327f6c76b6f6207dac9f34a4709",
+    "outputs/state/endpoint_annotations.json": "1301c451b3b015c5eab5a76f75c0f8a6c26b68098ac0233b319e0f103a9e1f94"
+  },
+  "checkpoints": [
+    {
+      "file": "model_1.pt",
+      "sha256": "3aea6211ecc62eb79731536af388476b76a35d9af9483999fc8108decd479119"
+    },
+    {
+      "file": "model_2.pt",
+      "sha256": "ee003c9dad6df413f3347f3fad25bc62042cf02560ee7a41d9f6d30d4c7c2aac"
+    },
+    {
+      "file": "model_3.pt",
+      "sha256": "896ea4175834688ad445876cce6929969eca2e879db73f5fea713fa4b9796abb"
+    }
+  ],
+  "script_sha256": "363fba6b70d8b4dbb74c51db8987148b4854a24fde6b337c2638bd0767b7c5b6"
+}

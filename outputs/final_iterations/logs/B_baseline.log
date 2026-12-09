@@ -1,0 +1,37 @@
+trial3 / steady: frames 296–331
+steady: iteration 1/35: cost 8711621, KKT 2.04e+03, hard-constraint excess 1e-13, QP 4.8s, elapsed 8.4s
+steady: iteration 2/35: cost 1730925, KKT 427, hard-constraint excess 9.5e-14, QP 2.8s, elapsed 13.0s
+steady: iteration 3/35: cost 1198247, KKT 245, hard-constraint excess 8.6e-14, QP 2.7s, elapsed 17.6s
+steady: iteration 4/35: cost 929934.5, KKT 179, hard-constraint excess 7.8e-14, QP 2.3s, elapsed 21.8s
+steady: iteration 5/35: cost 697673.5, KKT 129, hard-constraint excess 6.8e-14, QP 2.8s, elapsed 26.5s
+steady: iteration 6/35: cost 580776.2, KKT 192, hard-constraint excess 5.2e-14, QP 3.9s, elapsed 32.4s
+steady: iteration 7/35: cost 479579.6, KKT 180, hard-constraint excess 3.1e-14, QP 4.6s, elapsed 38.9s
+steady: iteration 8/35: cost 421637.4, KKT 176, hard-constraint excess 4.8e-14, QP 3.5s, elapsed 44.3s
+steady: iteration 9/35: cost 394086.5, KKT 182, hard-constraint excess 2.9e-14, QP 4.1s, elapsed 50.5s
+steady: iteration 10/35: cost 362814.7, KKT 156, hard-constraint excess 2.4e-14, QP 3.2s, elapsed 55.7s
+steady: iteration 11/35: cost 342234.7, KKT 134, hard-constraint excess 2.4e-14, QP 3.8s, elapsed 61.6s
+steady: iteration 12/35: cost 316911.3, KKT 115, hard-constraint excess 1.6e-14, QP 7.4s, elapsed 71.4s
+steady: iteration 13/35: cost 291056.5, KKT 98.8, hard-constraint excess 5.6e-15, QP 4.2s, elapsed 78.0s
+steady: iteration 14/35: cost 274442.1, KKT 85.6, hard-constraint excess 1.7e-14, QP 4.7s, elapsed 85.0s
+steady: iteration 15/35: cost 255058.4, KKT 73.5, hard-constraint excess 2.3e-14, QP 6.0s, elapsed 93.5s
+steady: iteration 16/35: cost 239457.5, KKT 81.9, hard-constraint excess 0, QP 6.1s, elapsed 102.0s
+steady: iteration 17/35: cost 211318.6, KKT 89.4, hard-constraint excess 0, QP 6.0s, elapsed 110.6s
+steady: iteration 18/35: cost 205188.6, KKT 85.1, hard-constraint excess 0, QP 6.8s, elapsed 119.8s
+steady: iteration 19/35: cost 192656.2, KKT 96.3, hard-constraint excess 0, QP 6.6s, elapsed 129.0s
+steady: iteration 20/35: cost 182789.7, KKT 99.4, hard-constraint excess 0, QP 6.2s, elapsed 137.5s
+steady: iteration 21/35: cost 151194.1, KKT 92.6, hard-constraint excess 0, QP 6.6s, elapsed 146.5s
+steady: iteration 22/35: cost 140509.1, KKT 91.6, hard-constraint excess 0, QP 5.7s, elapsed 154.3s
+steady: iteration 23/35: cost 131363.4, KKT 88.1, hard-constraint excess 0, QP 5.6s, elapsed 162.0s
+steady: iteration 24/35: cost 119854.6, KKT 86.9, hard-constraint excess 0, QP 5.6s, elapsed 169.8s
+steady: iteration 25/35: cost 117164.4, KKT 91.6, hard-constraint excess 0, QP 5.7s, elapsed 177.7s
+steady: iteration 26/35: cost 104258.2, KKT 83.5, hard-constraint excess 0, QP 5.4s, elapsed 185.0s
+steady: iteration 27/35: cost 96017.12, KKT 80.3, hard-constraint excess 0, QP 5.2s, elapsed 192.1s
+steady: iteration 28/35: cost 89267.81, KKT 74.2, hard-constraint excess 0, QP 5.1s, elapsed 199.1s
+steady: iteration 29/35: cost 86953.9, KKT 71.7, hard-constraint excess 0, QP 5.1s, elapsed 206.1s
+steady: iteration 30/35: cost 83773.73, KKT 68.4, hard-constraint excess 0, QP 4.8s, elapsed 212.6s
+steady: iteration 31/35: cost 82812.63, KKT 64.2, hard-constraint excess 0, QP 4.6s, elapsed 218.9s
+steady: iteration 32/35: cost 79685.43, KKT 60, hard-constraint excess 0, QP 4.8s, elapsed 225.4s
+steady: iteration 33/35: cost 78570.33, KKT 58.3, hard-constraint excess 0, QP 4.8s, elapsed 231.9s
+steady: iteration 34/35: cost 73202.05, KKT 56, hard-constraint excess 0, QP 4.6s, elapsed 238.2s
+steady: iteration 35/35: cost 70912.49, KKT 54.8, hard-constraint excess 0, QP 4.6s, elapsed 244.6s
+Saved run: outputs/final_iterations/B/baseline/target_175cm_0296_0331_bd6c04f6701d

@@ -18,11 +18,12 @@ from .restored_sequence_solver import solve as constrained_solve
 
 
 class AnatomicalProblem:
-    def __init__(self,data,scene,regions,legacy,initial_q,height_cm=180.,ratios=None,smoothness=1.,hard_foot_friction=True):
+    def __init__(self,data,scene,regions,legacy,initial_q,height_cm=180.,ratios=None,smoothness=1.,hard_foot_friction=True,contact_residual_scale=45.0):
         self.data=data;self.scene=scene;self.regions=regions;self.n=len(data['frames'])
         self.height=height_cm;self.lengths=make_body(height_cm,ratios);self.smoothness=float(smoothness)
         self.limits=DEFAULT_LIMITS
         self.hard_foot_friction=hard_foot_friction
+        self.contact_residual_scale = contact_residual_scale
         self.qdim=initial_q.shape[1];self.statedim=self.qdim+12;self.localdim=self.statedim+8
         if self.n<3 or not np.all(np.diff(data['frames'])==1):raise ValueError('Consecutive native frames required.')
         self.fps=float(data['fps']);self.known=np.asarray(data['known'],bool)
@@ -80,7 +81,7 @@ class AnatomicalProblem:
         g=self.geometry(y) if g is None else g;j,c,com=g['joints'],g['contacts'],g['com']
         guide=((self.scene.pixels(j)-self.data['observed_px'])/35*np.sqrt(self.data['visibility'][...,None])).reshape(self.n,-1)
         delta=(g.get('contact_points',j[:,:,2])-g.get('contact_targets',g['targets']))*self.known[...,None]
-        gap=45*delta.reshape(self.n,-1)
+        gap=self.contact_residual_scale*delta.reshape(self.n,-1)
         wall=(80*positive(-self.scene.wall_clearance(j))).reshape(self.n,-1)
         floor=(80*positive(-j[...,1])).reshape(self.n,-1)
         if getattr(self.scene,'floor_y_cm',0.) is None:floor=np.zeros_like(floor)

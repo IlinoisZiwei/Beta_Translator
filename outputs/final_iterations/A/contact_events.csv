@@ -1,0 +1,9 @@
+clip,arm,matched,truth,predicted,changed_limb_frames
+p10_green,baseline,39,42,42,0
+p10_green,variant,39,42,42,114
+p10_orange,baseline,42,43,46,0
+p10_orange,variant,42,43,46,118
+p9_green,baseline,39,43,40,0
+p9_green,variant,39,43,40,102
+p9_orange,baseline,43,44,45,0
+p9_orange,variant,43,44,45,104

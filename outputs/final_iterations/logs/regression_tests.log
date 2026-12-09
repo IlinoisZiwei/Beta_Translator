@@ -1,0 +1,10 @@
+..................Polishing not needed - no active set detected at optimal point
+Polishing not needed - no active set detected at optimal point
+Saved <temporary-directory>/pose.npz (0.0s)
+.....beta_translator/contact_review.py:72: Pandas4Warning: The 'verify_integrity' keyword in DataFrame.set_index is deprecated and will be removed in a future version. Directly check the result.index.is_unique instead.
+  indexed = contacts.set_index(['frame', 'limb'], verify_integrity=True)
+..
+----------------------------------------------------------------------
+Ran 25 tests in 34.860s
+
+OK
